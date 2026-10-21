@@ -27,37 +27,665 @@
   "settings": [
     {
       "type": "static",
-      "format": "title",
-      "id": "static-label2",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات الهيدر</h6></div>",
-      "variant": "h6"
+      "id": "contact_the_theme_developer",
+      "format": "description",
+      "value": "<div><style>@keyframes s{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:.75;transform:scale(1.25)}}@keyframes i{0%,100%{transform:translateY(0)}20%{transform:translateY(-4px)}40%{transform:translateY(0)}}@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.maxim-box{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16px 10px;background:linear-gradient(160deg,#0a3550,#125a82 45%,#1c6f9c 75%,#0d3f5e);border-radius:4px;border:1px solid rgba(140,210,255,.35);box-shadow:0 0 18px rgba(40,140,190,.25),inset 0 0 22px rgba(0,0,0,.3);direction:rtl}.maxim-stars{position:absolute;inset:0;pointer-events:none}.maxim-stars span{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65)}.maxim-stars span:nth-child(1){top:22%;left:14%;animation:s 3.2s infinite}.maxim-stars span:nth-child(2){top:72%;left:22%;animation:s 4.4s infinite .7s}.maxim-stars span:nth-child(3){top:26%;right:16%;animation:s 3.7s infinite 1.4s}.maxim-stars span:nth-child(4){top:70%;right:10%;animation:s 4.8s infinite 2s}.maxim-logo{position:relative;z-index:1;display:block;width:190px;max-width:80%;height:auto;margin:0 auto 16px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));animation:floatLogo 5.5s ease-in-out infinite}.maxim-buttons{position:relative;z-index:1;display:flex!important;flex-direction:row!important;width:100%!important;gap:4px!important}.maxim-buttons>a{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;width:50%!important;min-width:0!important;height:48px!important;padding:0 12px!important;box-sizing:border-box!important;border:1px solid #fff!important;border-radius:4px!important;background:rgba(0,0,0,.18)!important;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700!important;text-shadow:0 2px 6px rgba(0,0,0,.35)!important;transition:.35s ease!important}.maxim-buttons>a span{color:#fff!important;font-size:16px!important;font-weight:700!important}.maxim-buttons>a:hover{transform:translateY(-2px)!important;box-shadow:0 8px 18px rgba(0,0,0,.22),0 0 15px rgba(140,210,255,.18)!important;color:#fff!important}.maxim-buttons>a i{font-size:22px!important;color:#fff!important;transition:.3s ease!important}.maxim-buttons>a:hover i{animation:i .6s ease}.maxim-buttons>a .sicon-whatsapp2{color:#25D366!important;text-shadow:0 0 10px rgba(37,211,102,.45)}</style><div class='maxim-box'><div class='maxim-stars'><span></span><span></span><span></span><span></span></div><img class='maxim-logo' src='https://raw.githubusercontent.com/duostudioegy/maxim/main/Logo/logo.png' alt='Maxim Theme'><div class='maxim-buttons'><a href='https://www.youtube.com/playlist?list=PLTN6x1wXNJdA' target='_blank'><i class='sicon-book-open'></i><span>دليل الثيم</span></a><a href='https://wa.me/201108774992' target='_blank'><i class='sicon-whatsapp2'></i><span>تواصل معنا</span></a></div></div></div>"
     },
     {
-      "id": "header_layout",
+      "type": "static",
+      "format": "description",
+      "id": "navbar-ads-settings-title",
+      "value": "<div><style>@keyframes s{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:.75;transform:scale(1.25)}}</style><div style='position:relative;overflow:hidden;display:flex;align-items:center;margin:-24px -20px 24px;padding:16px 26px;background:linear-gradient(160deg,#0a3550,#125a82 45%,#1c6f9c 75%,#0d3f5e);border-radius:4px;border:1px solid rgba(140,210,255,.35);box-shadow:0 0 18px rgba(40,140,190,.25),inset 0 0 22px rgba(0,0,0,.3);direction:rtl'><div style='position:absolute;inset:0;pointer-events:none'><span style='position:absolute;top:22%;left:14%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 3.2s infinite'></span><span style='position:absolute;top:72%;left:22%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 4.4s infinite .7s'></span><span style='position:absolute;top:26%;right:16%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 3.7s infinite 1.4s'></span><span style='position:absolute;top:70%;right:10%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 4.8s infinite 2s'></span></div><span style='position:relative;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px rgba(255,255,255,.8);flex-shrink:0'></span><span style='position:relative;width:34px;height:1px;background:rgba(255,255,255,.9);flex-shrink:0'></span><span style='width:3px;flex-shrink:0'></span><span style='position:relative;color:#fff;font-size:17px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.35)'>إعدادات الشريط الترويجي العلوي</span></div></div>"
+    },
+    {
+      "id": "header_style_settings_is_ad_bar",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تفعيل شريط الإعلانات الترويجية العلوي",
+      "description": "قم بتفعيل هذا الخيار لإظهار شريط في أعلى الموقع لعرض العروض الترويجية أو الأخبار المهمة للعملاء.",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_style_settings_is_ad_bar_sticky",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تثبيت شريط الاعلانات الترويجيه اثناء التمرير",
+      "description": "إذا قمت بتفعيل هذا الخيار، سيظل شريط الاعلانلات الترويجيه ظاهرًا أعلى الصفحة أثناء التمرير",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_ad_bar",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_ad_bar_close_btn_enabled",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار زر إغلاق شريط الإعلانات الترويجية",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_ad_bar",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_navbar_ads_bg_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون خلفية شريط الاعلانات الترويجيه",
+      "value": "#fcfcfc",
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_ad_bar",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_navbar_ads",
+      "type": "collection",
+      "format": "collection",
+      "label": "عناوين العروض الترويجيه",
+      "fields": [
+        {
+          "id": "header_style_settings_navbar_ads.title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الترويجي",
+          "placeholder": "Placeholder text ..",
+          "value": "اعلانات ترويجيه",
+          "multilanguage": true,
+          "required": false,
+          "minLength": "1",
+          "maxLength": "1000"
+        },
+        {
+          "id": "header_style_settings_navbar_ads.url",
+          "type": "string",
+          "format": "url",
+          "inputType": "url",
+          "label": "رابط العنوان الترويجي",
+          "placeholder": "e.g. https://salla.sa",
+          "value": null,
+          "required": false,
+          "minLength": "1",
+          "maxLength": "1000"
+        },
+        {
+          "id": "header_style_settings_navbar_ads.title_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون العنوان الترويجي",
+          "value": "#000000",
+          "required": false
+        },
+        {
+          "id": "header_style_settings_navbar_ads.icon",
+          "type": "string",
+          "format": "icon",
+          "label": "أيقونة العنوان الترويجي",
+          "value": "sicon-store",
+          "required": false
+        },
+        {
+          "id": "header_style_settings_navbar_ads.show_icon",
+          "type": "boolean",
+          "format": "switch",
+          "label": "عرض ايقونة الاعلان الترويجي",
+          "value": true,
+          "required": false
+        }
+      ],
+      "value": [],
+      "minLength": 1,
+      "maxLength": "8",
+      "conditions": [
+        {
+          "id": "header_style_settings_is_ad_bar",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "top-nav-settings-title",
+      "value": "<div><style>@keyframes s{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:.75;transform:scale(1.25)}}</style><div style='position:relative;overflow:hidden;display:flex;align-items:center;margin:-24px -20px 24px;padding:16px 26px;background:linear-gradient(160deg,#0a3550,#125a82 45%,#1c6f9c 75%,#0d3f5e);border-radius:4px;border:1px solid rgba(140,210,255,.35);box-shadow:0 0 18px rgba(40,140,190,.25),inset 0 0 22px rgba(0,0,0,.3);direction:rtl'><div style='position:absolute;inset:0;pointer-events:none'><span style='position:absolute;top:22%;left:14%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 3.2s infinite'></span><span style='position:absolute;top:72%;left:22%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 4.4s infinite .7s'></span><span style='position:absolute;top:26%;right:16%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 3.7s infinite 1.4s'></span><span style='position:absolute;top:70%;right:10%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 4.8s infinite 2s'></span></div><span style='position:relative;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px rgba(255,255,255,.8);flex-shrink:0'></span><span style='position:relative;width:34px;height:1px;background:rgba(255,255,255,.9);flex-shrink:0'></span><span style='width:3px;flex-shrink:0'></span><span style='position:relative;color:#fff;font-size:17px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.35)'>إعدادات شريط روابط اللغة والصفحات</span></div></div>"
+    },
+    {
+      "id": "header_style_settings_is_top_nav",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تفعيل شريط اللغة والروابط العلوية",
+      "description": "أضف شريطًا علويًا فوق شريط التنقل لعرض وسائل التواصل و لغة و عملة المتجر.",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_style_settings_is_top_nav_pages",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار الصفحات التعريفيه",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_top_nav",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_is_top_nav_lang",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار أيقونة اختيار اللغة",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_top_nav",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_is_top_nav_curr",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار أيقونة اختيار العملة",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_top_nav",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_is_top_nav_phone",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار رقم التليفون والإيميل",
+      "description": "يرجى العلم بأن رقم التليفون والإيميل يتم تغييرهما من لوحة التحكم الخاصة بالمتجر",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_top_nav",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "navbar-options",
+      "value": "<div><style>@keyframes s{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:.75;transform:scale(1.25)}}</style><div style='position:relative;overflow:hidden;display:flex;align-items:center;margin:-24px -20px 24px;padding:16px 26px;background:linear-gradient(160deg,#0a3550,#125a82 45%,#1c6f9c 75%,#0d3f5e);border-radius:4px;border:1px solid rgba(140,210,255,.35);box-shadow:0 0 18px rgba(40,140,190,.25),inset 0 0 22px rgba(0,0,0,.3);direction:rtl'><div style='position:absolute;inset:0;pointer-events:none'><span style='position:absolute;top:22%;left:14%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 3.2s infinite'></span><span style='position:absolute;top:72%;left:22%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 4.4s infinite .7s'></span><span style='position:absolute;top:26%;right:16%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 3.7s infinite 1.4s'></span><span style='position:absolute;top:70%;right:10%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.65);animation:s 4.8s infinite 2s'></span></div><span style='position:relative;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px rgba(255,255,255,.8);flex-shrink:0'></span><span style='position:relative;width:34px;height:1px;background:rgba(255,255,255,.9);flex-shrink:0'></span><span style='width:3px;flex-shrink:0'></span><span style='position:relative;color:#fff;font-size:17px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.35)'>(Navbar) إعدادات شريط التنقّل</span></div></div>"
+    },
+    {
+      "id": "line",
+      "type": "static",
+      "format": "line",
+      "label": "Line",
+      "icon": "sicon-minus"
+    },
+    {
+      "id": "header_style_settings_navbar_style",
       "type": "items",
       "format": "dropdown-list",
-      "icon": "sicon-layout-01",
-      "label": "تخطيط الهيدر",
-      "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
-      "source": "Manual",
-      "required": true,
+      "label": "اختيار شكل الناف بار",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-keyboard_arrow_down",
       "selected": [
         {
-          "label": "المبسّط (Lite)",
-          "value": "lite",
-          "key": "header-layout-lite"
+          "label": "روابط المنيو فى الجانب",
+          "value": "classic_menu_logo_side",
+          "key": "4bd43920-d12e-42b7-aea9-9d7569dcdeb0"
         }
       ],
       "options": [
         {
-          "label": "المبسّط (Lite)",
-          "value": "lite",
-          "key": "header-layout-lite"
+          "label": "روابط المنيو فى الجانب",
+          "value": "classic_menu_logo_side",
+          "key": "4bd43920-d12e-42b7-aea9-9d7569dcdeb0"
         },
         {
-          "label": "الافتراضي (Default)",
-          "value": "default",
-          "key": "header-layout-default"
+          "label": "روابط المنيو فى المنتصف اسفل اللوجو",
+          "value": "classic_center_menu_logo",
+          "key": "ad15a715-404a-417d-9551-a8607cd2bea1"
+        },
+        {
+          "label": "روابط المنيو فى المنتصف",
+          "value": "classic_center_menu",
+          "key": "c5e5c841-2421-4bf6-90a6-7784c4e46cd2"
+        },
+        {
+          "label": "لوجو فى المنتصف مع قائمه جانبيه",
+          "value": "classic_burger_menu",
+          "key": "e3ebc33a-b197-4124-bbeb-4528b29c9bc7"
+        }
+      ],
+      "source": "Manual",
+      "multichoice": false,
+      "searchable": false,
+      "required": false
+    },
+    {
+      "id": "header_style_settings_navbar_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون خلفية شريط التنقل",
+      "description": "اختر اللون الذي تريده ليظهر كخلفية للشريط العلوي (الناف بار)",
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#ffffff",
+      "required": false
+    },
+    {
+      "id": "header_style_settings_menu_links_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون روابط و ايقونات الناف بار",
+      "description": "اختر لون النص لروابط القائمة (المنيو) في شريط التنقل",
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#000000",
+      "required": false
+    },
+    {
+      "id": "header_style_settings_is_sticky",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تثبيت شريط التنقل أثناء التمرير",
+      "description": "إذا قمت بتفعيل هذا الخيار، سيظل شريط التنقل ظاهرًا أعلى الصفحة أثناء التمرير",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_style_settings_sticky_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون خلفية شريط التنقل المثبت (Sticky)",
+      "description": "اختر لون الخلفية الذي يظهر عند تثبيت الشريط العلوي أثناء التمرير",
+      "icon": "sicon-format-fill",
+      "value": "#ffffff",
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_sticky",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_sticky_color_blurry",
+      "type": "boolean",
+      "format": "switch",
+      "label": "جعل لون الخلفيه زجاجي شفاف",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": false,
+      "selected": true,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_sticky",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_sticky_hide_view",
+      "type": "boolean",
+      "format": "switch",
+      "label": "جعل شريط التنقل المثبت يختفي عند التمرير لاسفل",
+      "description": "فعل هذا الخيار لاخفاء شريط التنقل المثبت عند التمرير لاسفل و ظهوره عند التمرير لاعلي",
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_sticky",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_is_overlay",
+      "type": "boolean",
+      "format": "switch",
+      "label": "دمج شريط التنقل مع البانر",
+      "description": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_style_settings_menu_links_color_overlay",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون روابط و ايقونات الناف بار المدمج مع البانر",
+      "description": "استخدم هذا الخيار لتغيير لون روابط شريط التنقل عند ظهوره فوق البانر في الصفحة الرئيسية، حتى تظل واضحة ومقروءة. يظهر هذا التأثير فقط عند تفعيل خاصية دمج شريط التنقل مع البانر.",
+      "icon": "sicon-format-fill",
+      "value": "#ffffff",
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_overlay_blurry",
+      "type": "boolean",
+      "format": "switch",
+      "label": "اضافة خلفية زجاجيه شفافة",
+      "description": "إضافة خلفية زجاجية شفافة لشريط التنقل عند دمجه مع البانر، لتمييز الشريط عن البانر",
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_overlay_hover_enabled",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تغيير لون الخلفيه عند التمرير على الشريط المدمج",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_overlay_hover_bg",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون خلفية الشريط المدمج عند التمرير",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#ffffff",
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "header_style_settings_overlay_hover_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_overlay_hover_bg_opacity",
+      "type": "number",
+      "format": "integer",
+      "inputType": "number",
+      "label": "درجة شفافية لون الخلفية الشريط المدمج عند التمرير",
+      "description": "القيمه الافتراضية هي 50 و صفر تعني شفاف تماما و 100 تعني غير شفاف",
+      "labelHTML": null,
+      "placeholder": "Input an integer number between 5 and 50.",
+      "icon": "sicon-hashtag",
+      "value": 50,
+      "required": false,
+      "minimum": 0,
+      "maximum": "100",
+      "conditions": [
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "header_style_settings_overlay_hover_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_overlay_hover_txt_color",
+      "type": "string",
+      "format": "color",
+      "inputType": "color",
+      "label": "لون أيقونات و روابط الشريط المدمج عند التمرير",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-format-fill",
+      "value": "#0d0d0d",
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "header_style_settings_overlay_hover_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_logo_options",
+      "type": "boolean",
+      "format": "switch",
+      "label": "خيارات لوجو الشريط العلوي",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": false,
+      "required": false
+    },
+    {
+      "id": "header_style_settings_navbar_main_logo",
+      "type": "string",
+      "format": "image",
+      "label": "لوجو الصفحه الرئيسية",
+      "description": "إذا لم يتم رفع لوجو، سيتم استخدام اللوجو المُدخل من لوحة تحكم المتجر",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_logo_options",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_navbar_overlay_hover_logo",
+      "type": "string",
+      "format": "image",
+      "label": "لوجو خاص بشريط التنقل المدمج يظهر عند التمرير فقط",
+      "description": "يظهر هذا اللوجو عند تفعيل خاصية تغيير لون خلفية الشريط المدمج عند التمرير",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_logo_options",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "header_style_settings_is_overlay",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "header_style_settings_overlay_hover_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_navbar_sticky_logo",
+      "type": "string",
+      "format": "image",
+      "label": "لوجو الخاص ب شريط التنقل المثبت",
+      "description": "هذا اللوجو سيظهر في شريط التنقل المثبت، ويمكن استخدامه كلوجو مخصص بدل اللوجو الرئيسي",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_logo_options",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "header_style_settings_is_sticky",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_navba_logo",
+      "type": "string",
+      "format": "image",
+      "label": "لوجو الصفحات الداخلية",
+      "description": "إذا لم يتم رفع لوجو، سيتم استخدام اللوجو المُدخل من لوحة تحكم المتجر",
+      "labelHTML": null,
+      "placeholder": "e.g. https://hostname.com/image.png",
+      "icon": "sicon-image",
+      "value": null,
+      "required": false,
+      "conditions": [
+        {
+          "id": "header_style_settings_logo_options",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_logo_size_max_height",
+      "type": "number",
+      "format": "integer",
+      "inputType": "number",
+      "label": "طول شعار الموقع",
+      "description": "أقصي طول مقبول هو 120 بيكسل",
+      "labelHTML": null,
+      "placeholder": "Input an integer number between 0 and 120.",
+      "icon": "sicon-hashtag",
+      "value": 0,
+      "required": false,
+      "minimum": "0",
+      "maximum": "120",
+      "conditions": [
+        {
+          "id": "header_style_settings_logo_options",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_style_settings_logo_size_max_width",
+      "type": "number",
+      "format": "integer",
+      "inputType": "number",
+      "label": "عرض شعار الموقع",
+      "description": "عند تركه فارغاً سيتم حساب العرض بشكل تلقائي اعتماداً على طول الشعار وهكذا بالنسبة للطول اقصى عرض مقبول هو 300 بيكسل",
+      "labelHTML": null,
+      "placeholder": "Input an integer number between 0 and 300.",
+      "icon": "sicon-hashtag",
+      "value": 0,
+      "required": false,
+      "minimum": 0,
+      "maximum": "300",
+      "conditions": [
+        {
+          "id": "header_style_settings_logo_options",
+          "operation": "=",
+          "value": true
         }
       ]
     },
@@ -119,28 +747,6 @@
           "value": true
         }
       ]
-    },
-    {
-      "id": "header_is_sticky",
-      "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
-      "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "شريط علوي داكن",
-      "description": null,
-      "id": "topnav_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false
     },
     {
       "type": "boolean",

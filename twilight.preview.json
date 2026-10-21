@@ -1,0 +1,255 @@
+{
+  "enabled": true,
+  "settings": {
+    "header_style_settings_is_ad_bar": false,
+    "header_style_settings_is_ad_bar_sticky": false,
+    "header_style_settings_ad_bar_close_btn_enabled": true,
+    "header_style_settings_navbar_ads_bg_color": "#fcfcfc",
+    "header_style_settings_navbar_ads": [
+      {
+        "title": "اعلانات ترويجيه",
+        "url": "",
+        "title_color": "#000000",
+        "icon": "sicon-store",
+        "show_icon": false
+      },
+      {
+        "title": "افضل العروض",
+        "url": "",
+        "title_color": "#000000",
+        "icon": "sicon-store",
+        "show_icon": true
+      }
+    ],
+    "header_style_settings_is_top_nav": false,
+    "header_style_settings_is_top_nav_pages": true,
+    "header_style_settings_is_top_nav_lang": true,
+    "header_style_settings_is_top_nav_curr": true,
+    "header_style_settings_is_top_nav_phone": true,
+    "header_style_settings_navbar_style": "classic_menu_logo_side",
+    "header_style_settings_navbar_color": "#ffffff",
+    "header_style_settings_menu_links_color": "",
+    "header_style_settings_is_sticky": false,
+    "header_style_settings_sticky_color": "#ffffff",
+    "header_style_settings_sticky_color_blurry": false,
+    "header_style_settings_sticky_hide_view": false,
+    "header_style_settings_is_overlay": false,
+    "header_style_settings_menu_links_color_overlay": "#ffffff",
+    "header_style_settings_overlay_blurry": false,
+    "header_style_settings_overlay_hover_enabled": true,
+    "header_style_settings_overlay_hover_bg": "#ffffff",
+    "header_style_settings_overlay_hover_bg_opacity": 50,
+    "header_style_settings_overlay_hover_txt_color": "#0d0d0d",
+    "header_style_settings_logo_options": false,
+    "header_style_settings_navbar_main_logo": "",
+    "header_style_settings_navbar_overlay_hover_logo": "",
+    "header_style_settings_navbar_sticky_logo": "",
+    "header_style_settings_navba_logo": "",
+    "header_style_settings_logo_size_max_height": 42,
+    "header_style_settings_logo_size_max_width": 107,
+    "enable_more_menu": true,
+    "header_show_store_info": true,
+    "header_store_info_home_only": true,
+    "important_links": false,
+    "squar_photo_bg_image_size": "contain",
+    "vertical_fixed_products": false,
+    "is_more_button_enabled": false,
+    "footer_is_dark": true,
+    "product_show_breadcrumbs": true,
+    "product_index_show_breadcrumbs": true,
+    "enable_add_product_toast": true,
+    "notify_when_available_in_card": true,
+    "sticky_add_to_cart": true,
+    "show_tags": true,
+    "slider_background_size": "contain",
+    "imageZoom": false,
+    "header_is_sticky": true,
+    "topnav_is_dark": true
+  },
+  "layout": [
+    {
+      "id": "b-08649e7d7484",
+      "path": "enhanced-slider",
+      "fields": {
+        "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
+        "in_container": false,
+        "auto_play": true,
+        "slides": [
+          {
+            "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
+            "title": "روِّج لمنتجاتك كصور متحركة",
+            "description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+            "without_overlay": false
+          },
+          {
+            "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
+            "title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
+            "description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+            "without_overlay": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-a675bd163628",
+      "path": "main-links",
+      "fields": {
+        "key": "2b1b130b-5b37-422a-9683-e0fd367460c0",
+        "title": "",
+        "merge_with_top_component": false,
+        "show_controls": true,
+        "show_cats": false,
+        "categories": [],
+        "links": [
+          {
+            "icon": "sicon-packed-box",
+            "title": "منتج جاهز",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-fabric-swatch",
+            "title": "خدمة حسب الطلب",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-cake",
+            "title": "أكل ومشروبات",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-game-controller-alt",
+            "title": "منتج رقمي",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-barcode-scan",
+            "title": "بطاقة رقمية",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-inbox-full",
+            "title": "مجموعة منتجات",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-calendar-date",
+            "title": "حجوزات",
+            "url__type": "offers_link"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-284d38dfc7f3",
+      "path": "featured-products",
+      "fields": {
+        "key": "6a73e723-1357-43a3-ac70-de94a15280ef",
+        "main_product_title": "",
+        "main_product": [],
+        "items": [
+          {
+            "name": "أحدث المنتجات",
+            "type": "latest_products",
+            "category": "",
+            "chosen_products": null,
+            "special_product": null
+          }
+        ],
+        "show_method": "products_without_special_product"
+      }
+    },
+    {
+      "id": "b-eae4fff59a2b",
+      "path": "slider-products-with-header",
+      "fields": {
+        "key": "9a758d20-2ce4-4782-91fe-c04466464588",
+        "background": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+        "title": "",
+        "description": "",
+        "products": [],
+        "display_all_url": ""
+      }
+    },
+    {
+      "id": "b-573ba6b158b6",
+      "path": "enhanced-square-banners",
+      "fields": {
+        "key": "b89edc4a-ce0b-468f-8323-2da48147bb32",
+        "banners": [
+          {
+            "image": "https://cdn.salla.sa/mQgZlG/pzOCEw10wCfXeVSpKnL0Ifd1O9ZkTfnZ17RkE14R.jpg",
+            "url": null,
+            "title": "تصفَّح حسب التصنيف",
+            "description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+          },
+          {
+            "image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+            "url": null,
+            "title": "تصفَّح حسب التصنيف",
+            "description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+          },
+          {
+            "image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+            "url": null,
+            "title": "تصفَّح حسب التصنيف",
+            "description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+          },
+          {
+            "image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+            "url": null,
+            "title": "تصفَّح حسب التصنيف",
+            "description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+          },
+          {
+            "image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+            "url": null,
+            "title": "تصفَّح حسب التصنيف",
+            "description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-fd9bc7746014",
+      "path": "brands",
+      "fields": {
+        "key": "25f6cf26-a53f-4954-9b32-739b311b32c7",
+        "title": "تصفح من خلال العلامات التجارية",
+        "brands": []
+      }
+    },
+    {
+      "id": "b-55734fba8aa1",
+      "path": "custom-testimonials",
+      "fields": {
+        "key": "541cc423-90c7-4230-8a33-a0342cfde4ad",
+        "items": [
+          {
+            "name": "ندى الحسيني",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
+            "stars": 5,
+            "text": "وصلتني اليوم  وطلعت جميلة متحمسة أجربها ❤️"
+          },
+          {
+            "name": "خالد الأحمد",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "stars": 5,
+            "text": "اشتريت من هنا لعيالي وصراحة شئ لا يعلى عليه 👏"
+          },
+          {
+            "name": "خالد المسعودي",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "stars": 5,
+            "text": "رهيبين يفكون أزمة. 👌"
+          },
+          {
+            "name": "عبدالعزيز اليامي",
+            "avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+            "stars": 5,
+            "text": "أحب هذا المتجر وتعاملهم الراقي مع العملاء ❤️"
+          }
+        ]
+      }
+    }
+  ]
+}

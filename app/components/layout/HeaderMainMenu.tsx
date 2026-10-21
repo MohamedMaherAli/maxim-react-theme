@@ -26,7 +26,8 @@ import {
 } from '../../lib/menuOverflow';
 
 /** Layout effects measure before paint; on the server there is nothing to measure. */
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const useIsomorphicLayoutEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const NO_ITEMS: MenuItem[] = [];
 
@@ -45,15 +46,20 @@ interface Measured {
  */
 function menuKey(items: MenuItem[]): string {
   const text = items
-    .map((item) => `${String(item.id)}:${item.title ?? ''}:${item.children?.length ? 1 : 0}`)
+    .map(
+      (item) =>
+        `${String(item.id)}:${item.title ?? ''}:${item.children?.length ? 1 : 0}`,
+    )
     .join('|');
   let hash = 0;
-  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) | 0;
+  for (let i = 0; i < text.length; i += 1)
+    hash = (hash * 31 + text.charCodeAt(i)) | 0;
   return `${items.length}-${(hash >>> 0).toString(36)}`;
 }
 
 /** The "More" link only opens its dropdown (on hover / focus); it goes nowhere. */
-const preventJump = (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault();
+const preventJump = (event: MouseEvent<HTMLAnchorElement>) =>
+  event.preventDefault();
 
 /**
  * The default layout's main menu (`lg+`).
@@ -70,18 +76,21 @@ export function HeaderMainMenu() {
   const { theme } = useTwilight();
   const { t } = useTranslation();
   const oneLine =
-    (theme?.settings as { enable_more_menu?: boolean } | undefined)?.enable_more_menu !== false;
+    (theme?.settings as { enable_more_menu?: boolean } | undefined)
+      ?.enable_more_menu !== false;
   const { data: rawItems = NO_ITEMS } = useQuery(menu.queries.header());
   const items = useMemo(() => pruneUntitled(rawItems), [rawItems]);
 
   if (!oneLine) {
     return (
-      <ul className="main-menu">
+      <ul className='main-menu'>
         <MenuItems items={items} root />
       </ul>
     );
   }
-  return <OneLineMenu items={items} moreTitle={t('common.titles.more', 'More')} />;
+  return (
+    <OneLineMenu items={items} moreTitle={t('common.titles.more', 'More')} />
+  );
 }
 
 /**
@@ -94,7 +103,13 @@ export function HeaderMainMenu() {
  * 2. On every resize, those widths decide how many items fit; the rest become
  *    the children of a last "More" item.
  */
-function OneLineMenu({ items, moreTitle }: { items: MenuItem[]; moreTitle: string }) {
+function OneLineMenu({
+  items,
+  moreTitle,
+}: {
+  items: MenuItem[];
+  moreTitle: string;
+}) {
   const key = useMemo(() => menuKey(items), [items]);
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -108,7 +123,7 @@ function OneLineMenu({ items, moreTitle }: { items: MenuItem[]; moreTitle: strin
     : items.length;
   const shown = useMemo(
     () => (current ? splitMenu(items, fit, moreTitle) : items),
-    [current, items, fit, moreTitle]
+    [current, items, fit, moreTitle],
   );
 
   // Measure the full menu, before it paints. Below `lg` the row is hidden and
@@ -121,7 +136,9 @@ function OneLineMenu({ items, moreTitle }: { items: MenuItem[]; moreTitle: strin
     const width = root.clientWidth;
     setAvailable(width);
     if (width === 0) return;
-    const lis = list.querySelectorAll<HTMLElement>(':scope > .s-menu-root-level');
+    const lis = list.querySelectorAll<HTMLElement>(
+      ':scope > .s-menu-root-level',
+    );
     setMeasured({
       key,
       widths: Array.from(lis, (li) => li.getBoundingClientRect().width),
@@ -141,7 +158,11 @@ function OneLineMenu({ items, moreTitle }: { items: MenuItem[]; moreTitle: strin
 
   // Text measured before the web font loaded is narrower than it will be.
   useEffect(() => {
-    if (typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded') {
+    if (
+      typeof document === 'undefined' ||
+      !document.fonts ||
+      document.fonts.status === 'loaded'
+    ) {
       return;
     }
     let active = true;
@@ -154,13 +175,16 @@ function OneLineMenu({ items, moreTitle }: { items: MenuItem[]; moreTitle: strin
   }, []);
 
   return (
-    <div ref={rootRef} className={`site-header__oneline-menu${current ? '' : ' is-measuring'}`}>
-      <ul ref={listRef} className="main-menu">
+    <div
+      ref={rootRef}
+      className={`site-header__oneline-menu${current ? '' : ' is-measuring'}`}
+    >
+      <ul ref={listRef} className='main-menu'>
         <MenuItems items={shown} root />
       </ul>
       {/* Sizes the "More" item before it exists, styled like a root item. */}
-      <ul className="main-menu site-header__more-probe" aria-hidden="true">
-        <li ref={probeRef} className="s-menu-root-level s-menu-has-children">
+      <ul className='main-menu site-header__more-probe' aria-hidden='true'>
+        <li ref={probeRef} className='s-menu-root-level s-menu-has-children'>
           <a tabIndex={-1}>
             <span>{moreTitle}</span>
           </a>
@@ -174,7 +198,11 @@ function MenuItems({ items, root }: { items: MenuItem[]; root: boolean }) {
   return (
     <>
       {items.map((item) => (
-        <MenuEntry key={`${String(item.id)}-${item.url}`} item={item} root={root} />
+        <MenuEntry
+          key={`${String(item.id)}-${item.url}`}
+          item={item}
+          root={root}
+        />
       ))}
     </>
   );
@@ -207,7 +235,8 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
     // there, else on the other side if it fits there; with room on neither, on
     // the roomier side, narrowed to fit.
     if (!root && panelRef.current) {
-      if (placement.maxWidth === undefined) naturalWidth.current = panelRef.current.offsetWidth;
+      if (placement.maxWidth === undefined)
+        naturalWidth.current = panelRef.current.offsetWidth;
       setPlacement(placeNested(event.currentTarget, naturalWidth.current));
     }
     // A first-level panel (a wide one with columns, or "More") is moved back
@@ -234,7 +263,7 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
       {...(hasChildren ? { onMouseEnter: onOpen, onFocus: onOpen } : {})}
     >
       {isMore ? (
-        <a href="#" role="button" aria-haspopup="true" onClick={preventJump}>
+        <a href='#' role='button' aria-haspopup='true' onClick={preventJump}>
           <span>{item.title}</span>
         </a>
       ) : (
@@ -261,7 +290,9 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
                     ? { '--panel-max': `${placement.maxWidth}px` }
                     : {}),
                 } as CSSProperties,
-                ...(placement.maxWidth !== undefined ? { 'data-capped': 'true' } : {}),
+                ...(placement.maxWidth !== undefined
+                  ? { 'data-capped': 'true' }
+                  : {}),
               }
             : {})}
         >
@@ -308,7 +339,10 @@ function placeNested(row: HTMLElement, width: number): NestedPlacement {
   if (roomEnd >= width) return END_PLACEMENT;
   if (roomStart >= width) return { start: true };
   const start = roomStart > roomEnd;
-  return { start, maxWidth: Math.max(0, Math.floor(start ? roomStart : roomEnd)) };
+  return {
+    start,
+    maxWidth: Math.max(0, Math.floor(start ? roomStart : roomEnd)),
+  };
 }
 
 /**
@@ -339,7 +373,11 @@ const PRODUCTS_MIN_HEIGHT = 160;
  */
 function MegaProducts({ ids }: { ids: number[] }) {
   const { data } = useQuery(
-    product.queries.list({ source: 'selected', sourceValue: ids, perPage: ids.length })
+    product.queries.list({
+      source: 'selected',
+      sourceValue: ids,
+      perPage: ids.length,
+    }),
   );
   const products = data?.items ?? [];
   const ref = useRef<HTMLDivElement>(null);
@@ -352,8 +390,12 @@ function MegaProducts({ ids }: { ids: number[] }) {
       setMaxHeight(
         Math.max(
           PRODUCTS_MIN_HEIGHT,
-          Math.floor(window.innerHeight - el.getBoundingClientRect().top - PRODUCTS_BOTTOM_GAP)
-        )
+          Math.floor(
+            window.innerHeight -
+              el.getBoundingClientRect().top -
+              PRODUCTS_BOTTOM_GAP,
+          ),
+        ),
       );
     update();
     window.addEventListener('resize', update);
@@ -364,10 +406,10 @@ function MegaProducts({ ids }: { ids: number[] }) {
   return (
     <div
       ref={ref}
-      className="s-menu-products-wrapper"
+      className='s-menu-products-wrapper'
       {...(maxHeight ? { style: { maxHeight } } : {})}
     >
-      <div className="s-products-list-wrapper s-products-list-vertical-cards">
+      <div className='s-products-list-wrapper s-products-list-vertical-cards'>
         {products.map((item) => (
           <ProductCard key={item.id} product={item} />
         ))}

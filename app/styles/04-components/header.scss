@@ -105,7 +105,7 @@
      on mobile to begin with (every other route collapses it above); plain
      `display: none` is fine here, unlike the dropdown below -- nothing about
      this trigger needs to stay reachable off-screen. */
-  .site-header__nav-toggle button{
+  .site-header__nav-toggle button {
     display: none;
   }
 
@@ -367,12 +367,18 @@
   --root-col-w: min(400px, 90vw);
   --child-col-w: min(230px, 76vw);
   --visible-children: 1;
-  --shown-children: max(0, min(var(--col-count, 1) - 1, var(--visible-children)));
+  --shown-children: max(
+    0,
+    min(var(--col-count, 1) - 1, var(--visible-children))
+  );
   --extra-children: max(0, (var(--col-count, 1) - 1) - var(--visible-children));
 
   @apply absolute inset-y-0 flex flex-col overflow-hidden bg-white shadow-2xl;
   inset-inline-start: 0;
-  width: min(96vw, calc(var(--root-col-w) + var(--child-col-w) * var(--shown-children)));
+  width: min(
+    96vw,
+    calc(var(--root-col-w) + var(--child-col-w) * var(--shown-children))
+  );
   transform: translateX(-100%);
   transition:
     transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
@@ -506,10 +512,14 @@
   .site-nav-drawer__track {
     height: auto;
     min-height: 100%;
-    transform: translateX(calc(var(--mobile-col-w) * (var(--col-count, 1) - 1) * -1));
+    transform: translateX(
+      calc(var(--mobile-col-w) * (var(--col-count, 1) - 1) * -1)
+    );
 
     [dir='rtl'] & {
-      transform: translateX(calc(var(--mobile-col-w) * (var(--col-count, 1) - 1)));
+      transform: translateX(
+        calc(var(--mobile-col-w) * (var(--col-count, 1) - 1))
+      );
     }
   }
 
@@ -700,7 +710,7 @@
     @apply whitespace-nowrap text-gray-500 transition-colors hover:text-primary;
   }
 
-  .s-menu-topnav-item{
+  .s-menu-topnav-item {
     @apply px-1.5;
   }
 }
@@ -795,7 +805,6 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
   .site-header--default .site-header__intro {
     @apply hidden;
   }
-
 
   /* The main menu (HeaderMainMenu.tsx, rendered by the theme): a centred row
      of `.s-menu-root-level` items, each with an absolutely-positioned
@@ -1032,4 +1041,386 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
 
 .site-header__mainmenu {
   @apply hidden;
+}
+
+/* ==========================================================================
+   Maxim Header Styles (Migrated to Twilight React)
+   ========================================================================== */
+
+body.navbar-sticky-active {
+  --menu-links-color-final: var(--menu-links-color-default);
+}
+
+.store-header svg path {
+  stroke: var(--menu-links-color-final);
+}
+
+.store-header svg {
+  color: var(--menu-links-color-final);
+}
+
+.store-header .topnav-link-item:where([dir='rtl'], [dir='rtl'] *) {
+  border-color: var(--menu-links-color-final);
+}
+
+.store-header .topnav-link-item:last-child:where([dir='rtl'], [dir='rtl'] *) {
+  border-width: 0px;
+}
+
+.hamburger-sticky {
+  display: none !important;
+}
+
+.navbar-sticky-active .hamburger-sticky,
+.navbar-sticky .hamburger-sticky {
+  display: block !important;
+}
+
+/* Ensure React main menu and Salla menu inherit Maxim link colors */
+.inner .site-header__mainmenu .main-menu > .s-menu-root-level > a,
+.inner salla-menu {
+  color: var(--menu-links-color-final) !important;
+}
+
+.topnav-font-color {
+  color: var(--menu-links-color-final);
+}
+
+.navbarbg {
+  background-color: var(--navbar-bg-color);
+}
+
+.s-cart-summary-count {
+  width: 15px;
+  height: 15px;
+  font-size: 0.75rem;
+}
+
+.s-cart-summary-count:where([dir='rtl'], [dir='rtl'] *) {
+  top: 0px !important;
+  right: 8px !important;
+}
+
+.s-cart-summary-count:where([dir='ltr'], [dir='ltr'] *) {
+  left: 0.8rem !important;
+}
+
+/* Sticky background and blur via pseudo-element so Salla modals are never trapped */
+.nav-background-blur::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: var(--sticky-navbar-blur, none);
+  -webkit-backdrop-filter: var(--sticky-navbar-blur, none);
+  background-color: var(--sticky-navbar-bg, #004956);
+  z-index: -1;
+}
+
+.inner .s-user-menu-trigger {
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+.inner .s-user-menu-trigger-avatar {
+  width: 26px !important;
+  height: 26px !important;
+  object-fit: cover !important;
+  border-radius: 9999px !important;
+  border: none !important;
+}
+
+.inner salla-user-menu:hover {
+  background-color: transparent !important;
+}
+
+#show-long-menu {
+  min-height: 50px;
+}
+
+.top-nav-divider {
+  border: none;
+  box-shadow: 0 0.1px 0 0 var(--menu-links-color-final);
+}
+
+.navbar-sticky {
+  box-sizing: border-box;
+  position: fixed !important;
+  top: -100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  will-change: top;
+  animation: slideDownTop 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes slideDownTop {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: var(--ad_bar_spacing_sticky, 0px);
+  }
+}
+
+.store-header[style*='height'] {
+  overflow: visible;
+}
+
+#show-long-menu.hidden,
+.navbar-sticky #show-long-menu {
+  display: none !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (min-width: 1024px) {
+  .store-header .inner {
+    height: auto;
+  }
+}
+
+.s-cart-summary-total {
+  display: none !important;
+}
+
+.store-header {
+  transition: none;
+}
+
+.inner .s-contacts-topnav-link {
+  color: var(--menu-links-color-final) !important;
+}
+
+.inner #contact-slot a.s-contacts-item {
+  font-size: 0;
+}
+
+.inner .s-contacts-list-icons-only .s-contacts-icon {
+  justify-content: end !important;
+  color: var(--menu-links-color-final) !important;
+}
+
+.inner .s-contacts-icon {
+  border: none !important;
+}
+
+.links-divider {
+  background: var(--menu-links-color-final);
+}
+
+.store-header .main-menu .s-menu-sub-menu {
+  color: var(--menu-links-color-default);
+}
+
+/* Sticky & Overlay Hover Logos */
+.sticky-logo,
+.overlay-hover-logo {
+  display: none !important;
+}
+
+.store-header.has-sticky-logo.navbar-sticky .normal-logo {
+  display: none !important;
+}
+
+.store-header.has-sticky-logo.navbar-sticky .sticky-logo {
+  display: block !important;
+}
+
+.store-header.has-overlay-hover-logo.navbar-overlay-transparent:hover
+  .overlay-hover-logo {
+  display: block !important;
+}
+
+.store-header.has-overlay-hover-logo.navbar-overlay-transparent:hover
+  .normal-logo {
+  display: none !important;
+}
+
+/* Overlay transparent navbar */
+.navbar-overlay-transparent {
+  position: absolute !important;
+  top: var(--ad_bar_spacing_overlay, 0px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: auto !important;
+}
+
+.navbar-overlay-transparent .navbarbg {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.store-header.is-overlay-blurry.navbar-overlay-transparent .navbarbg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: -1;
+}
+
+.store-header.is-overlay-hover-enabled.navbar-overlay-transparent .navbarbg {
+  transition: background 0.3s ease;
+}
+
+.store-header.is-overlay-hover-enabled.navbar-overlay-transparent:hover
+  .navbarbg {
+  background: var(--overlay-hover-bg) !important;
+}
+
+.store-header.is-overlay-hover-enabled.navbar-overlay-transparent:hover {
+  --menu-links-color-final: var(--overlay-hover-txt-color);
+}
+
+/* Hamburger button lines */
+.hamburger-menu-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  display: block;
+  width: 28px;
+  height: 2px;
+  border-top: 2.3px solid currentColor;
+  margin: 5px 0;
+  transition: all 0.3s ease;
+  position: relative;
+  color: var(--menu-links-color-final);
+}
+
+.hamburger-line:first-child,
+.hamburger-line:last-child {
+  height: 2px;
+}
+
+@media (max-width: 768px) {
+  .hamburger-line {
+    width: 20px;
+    height: 2px;
+    margin: 4px 0;
+  }
+  .hamburger-line:first-child,
+  .hamburger-line:last-child {
+    height: 1.5px;
+  }
+}
+
+.store-header * {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Marquee Ad Bar */
+.marqueeText {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  position: absolute;
+  height: 100%;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.marquee-content-2 {
+  animation-delay: 0s;
+}
+
+.ad-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 300;
+}
+
+.ad-bar-item i {
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .ad-bar-item,
+  .ad-bar-item i {
+    font-size: 14px;
+  }
+}
+
+.marqueeText:hover .marquee-content,
+.marqueeText:hover .marquee-content-2 {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeText-ltr {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marqueeText-rtl {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.store-header .s-user-menu-login-btn {
+  border: none !important;
+  max-width: 22px !important;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.store-header .s-user-menu-login-btn svg {
+  fill: none !important;
+}
+
+/* Externally injected wishlist button (plugin) */
+.store-header [data-external-guest-wishlist-btn] {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.store-header [data-external-guest-wishlist-btn] svg {
+  display: none !important;
+}
+
+.store-header [data-external-guest-wishlist-btn]::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: var(--menu-links-color-final);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }

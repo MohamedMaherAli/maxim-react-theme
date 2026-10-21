@@ -1,101 +1,108 @@
-import type { ReactNode } from 'react';
 import { SallaMenu } from '@salla.sa/twilight-components-react/menu';
 import { SallaContacts } from '@salla.sa/twilight-components-react/contacts';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
-import { ChevronDownIcon, LanguagesIcon, MapPinIcon, Money01Icon } from '../icons';
-import { openStoreSwitcher, type StoreSwitcher } from '../../lib/storeSwitchers';
+import { openStoreSwitcher } from '../../lib/storeSwitchers';
+import { MaximCurrencyIcon, MaximLanguageIcon } from './MaximHeaderIcons';
 
-/** One topnav trigger: leading icon, current-selection label, caret. */
-function TopnavAction({
-  icon,
-  label,
-  onClick,
-}: {
-  icon: ReactNode;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className="site-header__topnav-action"
-      aria-haspopup="dialog"
-      onClick={onClick}
-    >
-      {icon}
-      <span className="site-header__topnav-action-label">{label}</span>
-      <ChevronDownIcon className="site-header__topnav-caret" aria-hidden="true" />
-    </button>
-  );
+export interface HeaderTopnavProps {
+  hidden?: boolean;
+  isPagesEnabled: boolean;
+  isLangBtnEnabled: boolean;
+  isCurrBtnEnabled: boolean;
+  isPhoneBtnEnabled: boolean;
 }
 
-/**
- * Top bar for the "default" header layout — the footer menu on the start side
- * and the language / branch / currency switchers on the end side. Desktop only
- * (`lg+`); on smaller screens the header collapses to the shared mobile bar.
- * Each opens through `openStoreSwitcher` (`lib/storeSwitchers.ts`): the
- * shared modals on the web, the app's own sheets for language and currency
- * inside the Salla app. Styling: `header.scss`
- * (`.site-header__topnav`).
- */
-export function HeaderTopnav() {
-  const { t, languageName } = useTranslation();
+export function HeaderTopnav({
+  hidden = false,
+  isPagesEnabled,
+  isLangBtnEnabled,
+  isCurrBtnEnabled,
+  isPhoneBtnEnabled,
+}: HeaderTopnavProps) {
+  const { languageName } = useTranslation();
   const { store, currency } = useTwilight();
 
-  const currencyLabel = currency?.name || currency?.symbol || currency?.code || 'SAR';
-  const scopeLabel = store?.scope?.name || t('blocks.header.branches', 'Branches');
+  const isMultilingual = !!store?.settings?.is_multilingual;
+  const currenciesEnabled = !!store?.settings?.currencies_enabled;
+  const currencyLabel =
+    currency?.name || currency?.symbol || currency?.code || 'SAR';
 
-  const actions: { key: StoreSwitcher; show: boolean; icon: ReactNode; label: string }[] = [
-    {
-      key: 'language',
-      show: !!store?.settings?.is_multilingual,
-      icon: <LanguagesIcon className="site-header__topnav-icon" aria-hidden="true" />,
-      label: languageName,
-    },
-    {
-      key: 'branch',
-      show: !!store?.scope,
-      icon: <MapPinIcon className="site-header__topnav-icon" aria-hidden="true" />,
-      label: scopeLabel,
-    },
-    {
-      key: 'currency',
-      show: !!store?.settings?.currencies_enabled,
-      icon: <Money01Icon className="site-header__topnav-icon" aria-hidden="true" />,
-      label: currencyLabel,
-    },
-  ];
+  const showLang = isLangBtnEnabled && isMultilingual;
+  const showCurr = isCurrBtnEnabled && currenciesEnabled;
+
+  const openLocalization = (preferred: 'language' | 'currency') => {
+    if (typeof window !== 'undefined' && window.salla?.event) {
+      openStoreSwitcher(preferred);
+    }
+  };
 
   return (
-    <div className="site-header__topnav">
-      <div className="container site-header__topnav-inner">
-        <SallaMenu
-          source="footer"
-          topnav
-          className="site-header__topnav-menu"
-          suppressHydrationWarning
-        />
-
-        <div className="site-header__topnav-actions">
-          <salla-bullet-delivery-tag data-testid="store-header-bullet-delivery-desktop" />
-          {actions
-            .filter((action) => action.show)
-            .map((action) => (
-              <TopnavAction
-                key={action.key}
-                icon={action.icon}
-                label={action.label}
-                onClick={() => openStoreSwitcher(action.key)}
+    <div id='top-nav' className={`top-nav-divider${hidden ? ' hidden' : ''}`}>
+      <div className='container flex justify-between items-center py-2 text-sm'>
+        <div className='flex justify-start items-center'>
+          {isPagesEnabled && (
+            <div className='hidden md:block'>
+              <SallaMenu
+                source='footer'
+                topnav
+                className='site-header__topnav-menu'
+                suppressHydrationWarning
               />
-            ))}
-          <SallaContacts
-            data-testid="store-header-contacts"
-            contacts={store?.contacts}
-            contactsTitle="N/A"
-            isHeader
-          />
+            </div>
+          )}
+
+          {(showLang || showCurr) && (
+            <div className='flex items-center'>
+              {showLang && (
+                <button
+                  type='button'
+                  className='flex items-center'
+                  onClick={() => openLocalization('language')}
+                >
+                  <MaximLanguageIcon className='rtl:ml-2 ltr:mr-2' />
+                  <span style={{ color: 'var(--menu-links-color-final)' }}>
+                    {languageName}
+                  </span>
+                </button>
+              )}
+
+              {showLang && showCurr && (
+                <span className='inline-block w-px h-4 mx-3 align-middle links-divider' />
+              )}
+
+              {showCurr && (
+                <button
+                  type='button'
+                  className='flex items-center'
+                  onClick={() => openLocalization('currency')}
+                >
+                  <MaximCurrencyIcon className='rtl:ml-2 ltr:mr-2' />
+                  <span style={{ color: 'var(--menu-links-color-final)' }}>
+                    {currencyLabel}
+                  </span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
+
+        {isPhoneBtnEnabled && (
+          <>
+            <div className='hidden md:block'>
+              <SallaContacts
+                data-testid='store-header-contacts'
+                contacts={store?.contacts}
+                contactsTitle='N/A'
+                isHeader
+              />
+            </div>
+
+            <div className='block md:hidden'>
+              <SallaContacts contacts={store?.contacts} contactsTitle='N/A' />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
