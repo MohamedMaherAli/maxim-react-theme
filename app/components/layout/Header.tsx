@@ -4,7 +4,6 @@ import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
 import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summary';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
-import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { PageAdvertisements } from '@salla.sa/twilight-theme-engine/layout';
@@ -158,7 +157,8 @@ function parseMaximHeaderSettings(rawSettings?: Record<string, unknown>) {
   );
   const rawOpacity =
     toNum(s.header_style_settings_overlay_hover_bg_opacity, 50) ?? 50;
-  const overlayHoverBgOpacity = rawOpacity !== 0 ? rawOpacity / 100 : 0;
+  const overlayHoverBgOpacity =
+    rawOpacity <= 1 && rawOpacity > 0 ? rawOpacity * 100 : rawOpacity;
   const overlayHoverTxtColor = toStr(
     s.header_style_settings_overlay_hover_txt_color,
     menuLinksColorOverlay,
@@ -299,11 +299,9 @@ function HamburgerTrigger({
 function HeaderActions({
   showSearch = true,
   searchLabel,
-  isLoggedIn,
 }: {
   showSearch?: boolean;
   searchLabel: string;
-  isLoggedIn: boolean;
 }) {
   return (
     <>
@@ -319,25 +317,23 @@ function HeaderActions({
         </button>
       )}
 
-      {!isLoggedIn ? (
+      <SallaUserMenu avatarOnly showHeader showTrigger relativeDropdown>
         <button
+          slot='login-btn'
           type='button'
-          className='s-user-menu-login-btn flex items-center justify-center'
+          className='s-user-menu-login-btn'
           onClick={openLogin}
           aria-label='Login'
-          style={{ color: 'var(--menu-links-color-final)' }}
         >
           <MaximUserIcon />
         </button>
-      ) : (
-        <SallaUserMenu avatarOnly showHeader showTrigger relativeDropdown />
-      )}
+      </SallaUserMenu>
 
       <SallaCartSummary
         className='cart-button-trigger rtl:ml-[unset] flex items-center'
         showCartLabel={false}
       >
-        <i slot='icon' className='flex items-center justify-center'>
+        <i slot='icon'>
           <MaximCartIcon />
         </i>
       </SallaCartSummary>
@@ -373,7 +369,6 @@ export function Header({
   onNavOpenChange,
 }: HeaderProps = {}) {
   const { store, theme } = useTwilight();
-  const { isLoggedIn } = useUser();
   const { t } = useTranslation();
 
   const settings = parseMaximHeaderSettings(
@@ -390,10 +385,10 @@ export function Header({
   const [adBarClosed, setAdBarClosed] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hideOnScrollDown, setHideOnScrollDown] = useState(false);
+  const [navbarHeight, setNavbarHeight] = useState(80);
 
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const navbarHeightRef = useRef(80);
   const lastScrollTopRef = useRef(0);
 
   const isProductPage = useRouterState({
@@ -409,7 +404,7 @@ export function Header({
   const isAdBarVisible =
     settings.viewAdBar && !adBarClosed && settings.adBarAds.length > 0;
 
-  // Measure natural header height into a ref (zero re-renders, no infinite loops)
+  // Measure natural header height when not collapsed into sticky state
   useEffect(() => {
     const inner = innerRef.current;
     if (!inner) return;
@@ -417,13 +412,21 @@ export function Header({
     const measure = () => {
       if (!isScrolled) {
         const h = inner.clientHeight;
-        if (h > 0) navbarHeightRef.current = h;
+        if (h > 0) setNavbarHeight(h);
       }
     };
 
     measure();
+    const observer =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(measure)
+        : null;
+    observer?.observe(inner);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, [isScrolled, settings.navbarStyle, settings.isTopNavEnabled]);
 
   // Sync body class for external styles
@@ -452,25 +455,25 @@ export function Header({
     const handleScroll = () => {
       const scrollTop =
         window.pageYOffset || document.documentElement.scrollTop;
-      const scrollThreshold = navbarHeightRef.current || 80;
+      const scrollThreshold = navbarHeight;
 
       const nextScrolled = scrollTop >= scrollThreshold;
-      setIsScrolled((prev) => (prev !== nextScrolled ? nextScrolled : prev));
+      setIsScrolled(nextScrolled);
 
       if (settings.isStickyHideView) {
         if (isInteractionActive(navOpen)) {
-          setHideOnScrollDown((prev) => (prev !== false ? false : prev));
+          setHideOnScrollDown(false);
         } else if (scrollTop > scrollThreshold && nextScrolled) {
           if (scrollTop > lastScrollTopRef.current) {
-            setHideOnScrollDown((prev) => (prev !== true ? true : prev));
+            setHideOnScrollDown(true);
           } else if (scrollTop < lastScrollTopRef.current) {
-            setHideOnScrollDown((prev) => (prev !== false ? false : prev));
+            setHideOnScrollDown(false);
           }
         } else if (!nextScrolled) {
-          setHideOnScrollDown((prev) => (prev !== false ? false : prev));
+          setHideOnScrollDown(false);
         }
       } else {
-        setHideOnScrollDown((prev) => (prev !== false ? false : prev));
+        setHideOnScrollDown(false);
       }
 
       lastScrollTopRef.current = scrollTop <= 0 ? 0 : scrollTop;
@@ -489,9 +492,9 @@ export function Header({
     handleScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [settings.isSticky, settings.isStickyHideView, navOpen]);
+  }, [settings.isSticky, settings.isStickyHideView, navbarHeight, navOpen]);
 
-  // Compute logos
+  // Compute logos with safe defaults so unconfigured logos never blow up in size
   const normalLogoSrc = isHomePage
     ? settings.mainPageLogo || store?.logo
     : settings.otherPagesLogo || store?.logo;
@@ -505,23 +508,23 @@ export function Header({
     settings.isOverlayHoverEnabled &&
     settings.overlayHoverLogo !== '';
 
-  const logoImgStyle: CSSProperties = {
-    maxHeight:
-      settings.isLogoOptionsEnabled &&
-      settings.logoSizeMaxHeight &&
-      settings.logoSizeMaxHeight !== 0
-        ? `${settings.logoSizeMaxHeight}px`
-        : '48px',
-    maxWidth:
-      settings.isLogoOptionsEnabled &&
-      settings.logoSizeMaxWidth &&
-      settings.logoSizeMaxWidth !== 0
-        ? `${settings.logoSizeMaxWidth}px`
-        : '160px',
-    width: 'auto',
-    height: 'auto',
-    objectFit: 'contain',
-  };
+  const logoImgStyle: CSSProperties = settings.isLogoOptionsEnabled
+    ? {
+        maxHeight:
+          settings.logoSizeMaxHeight && settings.logoSizeMaxHeight !== 0
+            ? `${settings.logoSizeMaxHeight}px`
+            : '48px',
+        maxWidth:
+          settings.logoSizeMaxWidth && settings.logoSizeMaxWidth !== 0
+            ? `${settings.logoSizeMaxWidth}px`
+            : '160px',
+        objectFit: 'contain',
+      }
+    : {
+        maxHeight: '48px',
+        maxWidth: '160px',
+        objectFit: 'contain',
+      };
 
   // Compute CSS Custom Properties for Maxim colors, sticky blur, and overlay hover
   const finalMenuLinksColor =
@@ -541,9 +544,7 @@ export function Header({
     '--navbar-bg-color': settings.navbarBgColor,
     '--sticky-navbar-bg': stickyBlurBg,
     '--sticky-navbar-blur': settings.isNavStickyBlurry ? 'blur(15px)' : 'none',
-    '--overlay-hover-bg': `color-mix(in srgb, ${settings.overlayHoverBg} ${
-      settings.overlayHoverBgOpacity * 100
-    }%, transparent)`,
+    '--overlay-hover-bg': `color-mix(in srgb, ${settings.overlayHoverBg} ${settings.overlayHoverBgOpacity}%, transparent)`,
     '--overlay-hover-txt-color': settings.overlayHoverTxtColor,
     '--ad_bar_spacing_overlay': isAdBarVisible ? AD_BAR_HEIGHT : '0px',
     '--ad_bar_spacing_sticky':
@@ -556,8 +557,6 @@ export function Header({
 
   const headerClasses = [
     'store-header',
-    'site-header',
-    'site-header--default',
     isOverlayTransparent && 'navbar-overlay-transparent',
     isStickyActive && 'navbar-sticky',
     settings.isOverlayBlurry && 'is-overlay-blurry',
@@ -578,7 +577,7 @@ export function Header({
           animation: 'none',
           transform: 'none',
           top: hideOnScrollDown
-            ? `-${navbarHeightRef.current + 50}px`
+            ? `-${navbarHeight + 50}px`
             : 'var(--ad_bar_spacing_sticky, 0px)',
           transition: 'top 0.3s ease',
         }
@@ -597,7 +596,7 @@ export function Header({
     ...cssVars,
     height:
       settings.isSticky && !isOverlayActive && isStickyActive
-        ? `${navbarHeightRef.current}px`
+        ? `${navbarHeight}px`
         : 'auto',
   };
 
@@ -648,7 +647,7 @@ export function Header({
           className={`shadow-md ${isStickyActive ? 'nav-background-blur' : 'navbarbg'}`}
         >
           <div>
-            <div ref={innerRef} className='inner bg-inherit py-3'>
+            <div ref={innerRef} className='inner bg-inherit'>
               {settings.isTopNavEnabled && (
                 <HeaderTopnav
                   hidden={isStickyActive}
@@ -661,7 +660,7 @@ export function Header({
 
               <div className='container'>
                 {/* Mobile Layout */}
-                <div className='lg:hidden flex items-stretch justify-between relative'>
+                <div className='lg:hidden flex items-stretch justify-between relative py-2'>
                   <div className='flex items-center gap-3'>
                     <HamburgerTrigger
                       onClick={() => setNavOpen(true)}
@@ -687,7 +686,6 @@ export function Header({
                     <HeaderActions
                       showSearch={false}
                       searchLabel={searchLabel}
-                      isLoggedIn={isLoggedIn}
                     />
                   </div>
                 </div>
@@ -695,14 +693,14 @@ export function Header({
                 {/* Desktop Layout */}
                 <div className='hidden lg:block'>
                   {settings.navbarStyle === 'classic_menu_logo_side' && (
-                    <div className='flex items-center justify-between relative'>
+                    <div className='flex items-stretch justify-between relative'>
                       <div className='flex items-center flex-1 min-w-0'>
                         <BrandLogo
                           {...brandProps}
                           className='rtl:ml-4 ltr:mr-4 shrink-0'
                         />
                         <nav
-                          className='site-header__mainmenu flex-1 min-w-0 w-full'
+                          className='site-header__mainmenu flex items-center flex-1 min-w-0'
                           aria-label={menuLabel}
                         >
                           <HeaderMainMenu />
@@ -710,17 +708,13 @@ export function Header({
                       </div>
 
                       <div className='flex items-center justify-end gap-3 shrink-0'>
-                        <HeaderActions
-                          showSearch
-                          searchLabel={searchLabel}
-                          isLoggedIn={isLoggedIn}
-                        />
+                        <HeaderActions showSearch searchLabel={searchLabel} />
                       </div>
                     </div>
                   )}
 
                   {settings.navbarStyle === 'classic_center_menu' && (
-                    <div className='flex items-center justify-between relative'>
+                    <div className='flex items-stretch justify-between relative'>
                       <div className='flex items-center shrink-0'>
                         <BrandLogo
                           {...brandProps}
@@ -729,24 +723,20 @@ export function Header({
                       </div>
 
                       <nav
-                        className='site-header__mainmenu flex items-center justify-center flex-1 min-w-0 w-full'
+                        className='site-header__mainmenu flex items-center justify-center flex-1 min-w-0'
                         aria-label={menuLabel}
                       >
                         <HeaderMainMenu />
                       </nav>
 
                       <div className='flex items-center justify-end gap-3 shrink-0'>
-                        <HeaderActions
-                          showSearch
-                          searchLabel={searchLabel}
-                          isLoggedIn={isLoggedIn}
-                        />
+                        <HeaderActions showSearch searchLabel={searchLabel} />
                       </div>
                     </div>
                   )}
 
                   {settings.navbarStyle === 'classic_burger_menu' && (
-                    <div className='grid grid-cols-3 items-center relative'>
+                    <div className='pt-3 pb-3 grid grid-cols-3 items-center relative'>
                       <div className='flex items-center justify-start'>
                         <HamburgerTrigger
                           onClick={() => setNavOpen(true)}
@@ -762,11 +752,7 @@ export function Header({
                       </div>
 
                       <div className='flex items-center justify-end gap-3'>
-                        <HeaderActions
-                          showSearch
-                          searchLabel={searchLabel}
-                          isLoggedIn={isLoggedIn}
-                        />
+                        <HeaderActions showSearch searchLabel={searchLabel} />
                       </div>
                     </div>
                   )}
@@ -775,8 +761,8 @@ export function Header({
                     <>
                       <div
                         id='first-row'
-                        className={`flex items-center relative ${
-                          isStickyActive ? 'md:min-h-20' : ''
+                        className={`pb-3 flex items-center relative ${
+                          isStickyActive ? 'md:min-h-20' : 'pt-3'
                         }`}
                       >
                         <div className='flex items-center flex-1 gap-3'>
@@ -805,19 +791,18 @@ export function Header({
                           <HeaderActions
                             showSearch={false}
                             searchLabel={searchLabel}
-                            isLoggedIn={isLoggedIn}
                           />
                         </div>
                       </div>
 
                       <div
                         id='show-long-menu'
-                        className={`flex justify-center w-full mt-2${
+                        className={`flex justify-center w-full${
                           isStickyActive ? ' hidden' : ''
                         }`}
                       >
                         <nav
-                          className='site-header__mainmenu w-full block'
+                          className='site-header__mainmenu w-full flex items-center justify-center'
                           aria-label={menuLabel}
                         >
                           <HeaderMainMenu />

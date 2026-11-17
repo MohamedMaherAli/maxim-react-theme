@@ -48,6 +48,7 @@ export function HeaderTopnav({
                 topnav
                 className='site-header__topnav-menu'
                 suppressHydrationWarning
+                style={{ color: 'var(--menu-links-color-final)' }}
               />
             </div>
           )}

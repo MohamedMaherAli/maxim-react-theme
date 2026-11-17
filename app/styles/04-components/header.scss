@@ -706,8 +706,14 @@
     @apply flex flex-wrap items-center gap-x-5 gap-y-1;
   }
 
+  /* FIXED: Removed text-gray-500 and applied the dynamic CSS variable */
   a {
-    @apply whitespace-nowrap text-gray-500 transition-colors hover:text-primary;
+    @apply whitespace-nowrap transition-colors;
+    color: var(--menu-links-color-final) !important;
+
+    &:hover {
+      opacity: 0.8;
+    }
   }
 
   .s-menu-topnav-item {
@@ -801,27 +807,12 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
     @apply justify-self-start;
   }
 
-  /* The store-name / description / social row isn't part of this layout. */
   .site-header--default .site-header__intro {
     @apply hidden;
   }
 
-  /* The main menu (HeaderMainMenu.tsx, rendered by the theme): a centred row
-     of `.s-menu-root-level` items, each with an absolutely-positioned
-     `.s-menu-sub-menu` panel that reveals on hover / focus, and nested panels
-     that fly out to the inline-end side.
-     DOM: `ul.main-menu > li(.s-menu-root-level | .s-menu-non-root-level,
-          +.s-menu-has-children, +.s-menu-mega-menu) > a + div.s-menu-sub-menu
-          > ul > li…`, a mega panel adding `.s-menu-products-wrapper` after its
-          `ul`. Class names follow `<salla-menu>`'s 3.x markup; the Twig-era
-          `menus.scss` targets 2.14's (`.sub-menu`, `.has-children`), so its
-          rules don't reach these panels. */
-  /* Every box from the row down to a top-level item stretches to the row's
-     full height, so the item spans it top to bottom and its panel opens right
-     at the row's bottom edge. With the item centred in the row instead, the
-     space under it belonged to neither item nor panel: moving down to the
-     panel left the item, and the panel closed before the pointer reached it. */
-  .site-header--default .site-header__mainmenu {
+  /* FIXED: Removed .site-header--default prefix so it applies to your custom Maxim header */
+  .site-header__mainmenu {
     @apply flex min-w-0 items-stretch self-stretch;
 
     .main-menu {
@@ -840,7 +831,12 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
     }
 
     .s-menu-root-level > a {
-      @apply inline-flex items-center gap-1 whitespace-nowrap rounded px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-primary;
+      @apply inline-flex items-center gap-1 whitespace-nowrap rounded px-3 py-2 text-sm font-medium transition-colors;
+      color: var(--menu-links-color-final);
+
+      &:hover {
+        opacity: 0.8;
+      }
     }
 
     /* rows inside a panel — stacked */
@@ -1039,8 +1035,11 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
   }
 }
 
-.site-header__mainmenu {
-  @apply hidden;
+/* FIXED: Only hide on mobile, and let the media query above handle desktop */
+@media (max-width: 1023px) {
+  .site-header__mainmenu {
+    @apply hidden;
+  }
 }
 
 /* ==========================================================================
@@ -1280,7 +1279,7 @@ body.navbar-sticky-active {
 }
 
 .store-header.is-overlay-hover-enabled.navbar-overlay-transparent:hover {
-  --menu-links-color-final: var(--overlay-hover-txt-color);
+  --menu-links-color-final: var(--overlay-hover-txt-color) !important;
 }
 
 /* Hamburger button lines */

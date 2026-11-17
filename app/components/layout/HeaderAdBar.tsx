@@ -127,55 +127,66 @@ export function HeaderAdBar({
     });
 
   return (
-    <div
-      id='ad-bar-container'
-      ref={containerRef}
-      className={`${isSticky ? 'sticky top-0 ' : ''}w-full overflow-hidden marqueeText`}
-      style={{
-        ...(isSticky ? { position: 'sticky', top: 0 } : {}),
-        height: closing ? '0px' : height,
-        backgroundColor: bgColor,
-        zIndex: 99,
-        transition: 'height 0.3s ease',
-      }}
-    >
-      {showCloseButton && (
-        <button
-          id='ad-bar-close'
-          type='button'
-          onClick={handleClose}
-          className='hover:bg-gray-100'
-          style={{
-            position: 'absolute',
-            right: '10px',
-            top: '50%',
-            transform: 'translateY(-50%)',
-            background: 'white',
-            display: 'flex',
-            borderRadius: '50%',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'black',
-            cursor: 'pointer',
-            zIndex: 150,
-            width: '18px',
-            height: '18px',
-            padding: 0,
-            border: 'none',
-          }}
-          aria-label='Close ad bar'
-        >
-          <MaximCloseAdIcon />
-        </button>
-      )}
+    <>
+      {/* 
+        CRITICAL: If the Ad Bar is position: fixed, we must insert an invisible placeholder
+        so the header below it doesn't jump up behind the ad bar!
+      */}
+      {isSticky && !closing && <div style={{ height }} aria-hidden='true' />}
 
-      <div ref={track1Ref} className='marquee-content'>
-        {renderTrackItems()}
-      </div>
+      <div
+        id='ad-bar-container'
+        ref={containerRef}
+        className={`w-full overflow-hidden marqueeText`}
+        style={{
+          position: isSticky ? 'fixed' : 'relative',
+          top: isSticky ? 0 : 'auto',
+          left: 0,
+          right: 0,
+          height: closing ? '0px' : height,
+          backgroundColor: bgColor,
+          zIndex: 101, // Stays above the sticky header (which is z-index: 100)
+          transition: 'height 0.3s ease',
+        }}
+      >
+        {showCloseButton && (
+          <button
+            id='ad-bar-close'
+            type='button'
+            onClick={handleClose}
+            className='hover:bg-gray-100'
+            style={{
+              position: 'absolute',
+              right: '10px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              background: 'white',
+              display: 'flex',
+              borderRadius: '50%',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'black',
+              cursor: 'pointer',
+              zIndex: 150,
+              width: '18px',
+              height: '18px',
+              padding: 0,
+              border: 'none',
+            }}
+            aria-label='Close ad bar'
+          >
+            <MaximCloseAdIcon />
+          </button>
+        )}
 
-      <div ref={track2Ref} className='marquee-content marquee-content-2'>
-        {renderTrackItems()}
+        <div ref={track1Ref} className='marquee-content'>
+          {renderTrackItems()}
+        </div>
+
+        <div ref={track2Ref} className='marquee-content marquee-content-2'>
+          {renderTrackItems()}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
