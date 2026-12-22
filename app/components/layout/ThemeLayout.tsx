@@ -11,6 +11,7 @@ import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { UserMenuSheet } from './UserMenuSheet';
+import { useThemeInit } from './useThemeinit';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -24,22 +25,24 @@ import { UserMenuSheet } from './UserMenuSheet';
 const SallaLoginModal = lazy(() =>
   import('@salla.sa/twilight-components-react/login-modal').then((m) => ({
     default: m.SallaLoginModal,
-  }))
+  })),
 );
 const SallaScopes = lazy(() =>
   import('@salla.sa/twilight-components-react/scopes').then((m) => ({
     default: m.SallaScopes,
-  }))
+  })),
 );
 const SallaOfferModal = lazy(() =>
   import('@salla.sa/twilight-components-react/offer-modal').then((m) => ({
     default: m.SallaOfferModal,
-  }))
+  })),
 );
 const SallaLocalizationModal = lazy(() =>
-  import('@salla.sa/twilight-components-react/localization-modal').then((m) => ({
-    default: m.SallaLocalizationModal,
-  }))
+  import('@salla.sa/twilight-components-react/localization-modal').then(
+    (m) => ({
+      default: m.SallaLocalizationModal,
+    }),
+  ),
 );
 
 export interface ThemeLayoutProps {
@@ -53,8 +56,12 @@ type ImgRatio = (typeof IMG_RATIOS)[number];
 function productImageRatio(raw: unknown): ImgRatio {
   const first = Array.isArray(raw) ? raw[0] : raw;
   const value =
-    typeof first === 'string' ? first : (first as { value?: string } | undefined)?.value;
-  return (IMG_RATIOS as readonly string[]).includes(value ?? '') ? (value as ImgRatio) : 'square';
+    typeof first === 'string'
+      ? first
+      : (first as { value?: string } | undefined)?.value;
+  return (IMG_RATIOS as readonly string[]).includes(value ?? '')
+    ? (value as ImgRatio)
+    : 'square';
 }
 
 /**
@@ -105,7 +112,9 @@ function GlobalModals() {
       {store?.scope && (
         <Suspense>
           <SallaScopes
-            selection={store?.scope?.display_as === 'popup' ? 'mandatory' : 'optional'}
+            selection={
+              store?.scope?.display_as === 'popup' ? 'mandatory' : 'optional'
+            }
             suppressHydrationWarning
           />
         </Suspense>
@@ -115,6 +124,7 @@ function GlobalModals() {
 }
 
 export function ThemeLayout({ children }: ThemeLayoutProps) {
+  useThemeInit();
   const { theme } = useTwilight();
   // Owned here so the header's nav drawer and the mobile bottom bar's Categories
   // tab drive the same slide-in panel.
@@ -151,7 +161,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       >
         <Header navOpen={navOpen} onNavOpenChange={setNavOpen} />
         <MobilePageTitleBar />
-        <main id="main-content" className="flex-1">
+        <main id='main-content' className='flex-1'>
           {children}
         </main>
         <Suspense fallback={null}>
@@ -184,9 +194,15 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         }}
       />
 
-      <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
+      <ImportantLinksSheet
+        open={importantLinksOpen}
+        onClose={() => setImportantLinksOpen(false)}
+      />
 
-      <UserMenuSheet open={userMenuOpen} onClose={() => setUserMenuOpen(false)} />
+      <UserMenuSheet
+        open={userMenuOpen}
+        onClose={() => setUserMenuOpen(false)}
+      />
 
       <GlobalModals />
     </>

@@ -60,6 +60,7 @@
 @import './02-generic/rtl';
 @import './02-generic/ltr';
 @import './02-generic/mixins';
+@import './02-generic/sharedStyles';
 
 // Vendored Swiper stylesheet — before the component layers so theme rules
 // override it, matching the cascade the per-chunk link used to have.
@@ -100,7 +101,6 @@
 @import './05-utilities/swal';
 @import './05-utilities/safari-fixes';
 @import './05-utilities/font-customization';
-
 
 // For Dev Only
 /* Dev-only floating tool triggers (TanStack Router Devtools, the twilight.json
