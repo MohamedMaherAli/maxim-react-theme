@@ -11,7 +11,7 @@ import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { UserMenuSheet } from './UserMenuSheet';
-import { useThemeInit } from './useThemeinit';
+import { useThemeInit } from './useThemeInit';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in

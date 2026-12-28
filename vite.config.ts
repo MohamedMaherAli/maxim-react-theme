@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { twilightReact } from '@salla.sa/twilight-theme-engine/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'path';
+import { devCollectionConditions } from './vite-plugins/dev-collection-conditions';
 
 export default defineConfig(async () => ({
   plugins: [
@@ -10,6 +11,7 @@ export default defineConfig(async () => ({
     ...(await twilightReact({
       localesDir: './locales',
     })),
+    devCollectionConditions(),
     visualizer({
       open: false,
       gzipSize: true,
