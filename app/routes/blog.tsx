@@ -1,6 +1,6 @@
 // @auto-generated
 import { createFileRoute } from '@tanstack/react-router';
-import { Blog } from '@salla.sa/twilight-theme-engine/routes/blog';
+import { Blog, blogPageSearch } from '@salla.sa/twilight-theme-engine/routes/blog';
 import type { BlogPageProps } from '@salla.sa/twilight-theme-engine/routes/blog';
 import { BlogSkeleton } from '@salla.sa/twilight-theme-engine/skeleton';
 import { withHead } from '@salla.sa/twilight-theme-engine/tanstack';
@@ -10,7 +10,12 @@ import { withHead } from '@salla.sa/twilight-theme-engine/tanstack';
  * Loads page data via loader and renders the Blog component.
  */
 export const Route = createFileRoute('/{-$locale}/blog')({
-  loader: ({ params }): Promise<BlogPageProps> => Blog.loader({ locale: params.locale }),
+  ...blogPageSearch,
+  loader: ({ deps, params }): Promise<BlogPageProps> =>
+    Blog.loader({
+      search: deps,
+      locale: params.locale,
+    }),
   head: withHead(Blog),
   pendingComponent: () => <BlogSkeleton />,
   component: BlogComponent,
